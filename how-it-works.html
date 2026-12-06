@@ -164,6 +164,29 @@ footer.site a:hover { color: var(--gold); }
   .bar nav .get { transition: transform 140ms ease, filter 140ms ease; }
   .bar nav .get:hover { transform: translateY(-1px); filter: brightness(1.06); }
 }
+/* The figure, as the app's own page draws it; the names on the right are that page's. */
+figure.fig { --paper: var(--ground); --page: var(--panel); --quiet: var(--ink-faint); --accent: var(--gold); }
+figure.fig {
+  margin: 1.6rem 0 2rem; padding: 1rem 0.75rem 0.9rem;
+  background: var(--page); border: 1px solid var(--hair); border-radius: 10px;
+}
+figure.fig svg {
+  display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto;
+  color: var(--ink); font-family: Inter, system-ui, sans-serif;
+}
+figure.fig figcaption {
+  margin-top: 0.8rem; font-family: Inter, system-ui, sans-serif;
+  font-size: 0.85rem; line-height: 1.5; color: var(--ink-soft);
+}
+.fig text { fill: currentColor; font-size: 12px; }
+.fig .t-name { font-size: 13px; font-weight: 700; }
+.fig .t-soft { fill: var(--ink-soft); }
+.fig .t-head { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; fill: var(--quiet); }
+.fig .b { fill: var(--paper); stroke: var(--hair); stroke-width: 1.5; }
+.fig .b-key { fill: var(--paper); stroke: currentColor; stroke-width: 2.5; }
+.fig .ln { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.fig .ln-bound { fill: none; stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 4 3; }
+.fig .head { fill: currentColor; }
 </style>
 
 <meta property="og:type" content="article">
@@ -193,276 +216,237 @@ footer.site a:hover { color: var(--gold); }
 <header class="masthead">
   <div class="titles">
     <h1>How Herbalist's Companion works</h1>
-    <p class="byline"><span>Herbalist's Companion</span><svg class="vine" viewBox="0 0 56 12" fill="none" aria-hidden="true" focusable="false"><path d="M1 7 C 10 3.5, 18 9.5, 27 6.5 S 45 4, 55 6.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M9 5.4 C 10.4 2.6, 13 2, 14.6 3.2 C 13 4.8, 10.8 5.6, 9 5.4 z" stroke="currentColor" stroke-width="0.94" stroke-linejoin="round"/><path d="M20 8.4 C 21.2 11, 23.8 11.4, 25.4 10.4 C 24 8.6, 21.8 8, 20 8.4 z" stroke="currentColor" stroke-width="0.94" stroke-linejoin="round"/><path d="M36 4.8 C 37.4 2.2, 40 1.8, 41.6 3 C 40.2 4.8, 37.8 5.4, 36 4.8 z" stroke="currentColor" stroke-width="0.94" stroke-linejoin="round"/></svg></p>
+    <p class="brand"><span>Herbalist's Companion</span><svg class="vine" viewBox="0 0 56 12" fill="none" aria-hidden="true" focusable="false"><path d="M1 7 C 10 3.5, 18 9.5, 27 6.5 S 45 4, 55 6.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M9 5.4 C 10.4 2.6, 13 2, 14.6 3.2 C 13 4.8, 10.8 5.6, 9 5.4 z" stroke="currentColor" stroke-width="0.94" stroke-linejoin="round"/><path d="M20 8.4 C 21.2 11, 23.8 11.4, 25.4 10.4 C 24 8.6, 21.8 8, 20 8.4 z" stroke="currentColor" stroke-width="0.94" stroke-linejoin="round"/><path d="M36 4.8 C 37.4 2.2, 40 1.8, 41.6 3 C 40.2 4.8, 37.8 5.4, 36 4.8 z" stroke="currentColor" stroke-width="0.94" stroke-linejoin="round"/></svg></p>
   </div>
   <svg class="mark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true" focusable="false"><path d="m 63.795499,34.208822 c 1.09115,-0.642379 1.22329,1.50388 0.48432,0.901459 -0.11994,-0.09778 -3.49081,1.78151 -5.87746,7.86012 -0.63673,1.621686 2.98784,-8.029828 4.16994,-8.231004 0.53048,-0.09028 1.21303,-0.523334 1.2232,-0.530575 z"/> <g transform="translate(0.010107,-0.0066277)"> <path d="m 35.96,47.5 -0.75,-1.69 -1.22,-2.82 -1.18,-2.76 -1.14,-2.66 -1.09,-2.56 -1.03,-2.43 -0.99,-2.29 -0.92,-2.12 -0.87,-1.92 -0.22,-0.43 -0.22,-0.38 -0.23,-0.34 -0.22,-0.31 -0.23,-0.27 -0.22,-0.25 -0.22,-0.23 -0.23,-0.21 -0.21,-0.2 -0.22,-0.2 -0.21,-0.19 -0.21,-0.2 -0.2,-0.21 -0.19,-0.23 -0.19,-0.24 -0.18,-0.27 -0.38,-0.77 -0.17,-0.78 0.02,-0.75 0.18,-0.72 0.33,-0.67 0.45,-0.62 0.55,-0.55 0.63,-0.46 0.7,-0.37 0.73,-0.25 0.75,-0.14 0.75,0.01 0.73,0.15 0.68,0.31 0.62,0.49 0.54,0.68 0.16,0.28 0.14,0.28 0.11,0.27 0.1,0.27 0.09,0.27 0.08,0.28 0.08,0.28 0.09,0.28 0.09,0.3 0.11,0.3 0.12,0.31 0.15,0.32 0.18,0.33 0.21,0.35 0.24,0.37 0.29,0.39 1.35,1.62 1.5,1.76 1.62,1.89 1.73,2 1.83,2.1 1.9,2.19 1.95,2.27 2,2.33 2.03,2.4 2.03,2.45 2.02,2.48 1.18,1.48 z"/> </g> <path d="M 55.010107,46.993372 C 57.91317,35.349823 66.396085,26.128102 77.064122,20.543033 l 2.521204,-1.844866" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/> <path d="M 55.252029,46.023076 54.16338,50.389407" fill="none" stroke="currentColor" stroke-width="4"/> <path d="m 73.027469,23.128155 c 2.489533,-5.402255 6.705146,-7.683361 8.610036,-8.438653 1.409901,-0.559028 4.626281,-0.918443 6.178497,-1.272129 -0.475193,0.628484 -0.597336,3.109533 -3.543836,6.5826 -2.579131,2.308701 -6.330887,3.518159 -11.244697,3.128182 z"/> <path d="m 63.248492,34.618841 c 4.438167,-3.3859 8.924935,-4.552543 13.525815,-3.936465 3.505336,0.46938 6.655303,2.512892 7.331631,2.953129 -0.469834,0.195711 -2.934334,2.702282 -7.31664,4.015967 -3.319014,0.994942 -8.820665,0.277055 -13.540806,-3.032631 z"/> <path d="m 57.431934,41.41352 c -3.354457,-2.261171 -6.105704,-4.976474 -7.717671,-8.414672 -2.52387,-5.383216 -2.740255,-9.97785 -2.966014,-10.738888 0.669268,0.498786 5.626793,2.914025 8.650156,7.179524 2.145565,3.02706 2.523297,7.210172 2.033529,11.974036 z"/> <g transform="translate(0.010107,-0.0066277)"> <rect x="18" y="44" width="64" height="7" rx="3.5"/> </g> <g transform="translate(0.010107,-0.0066277)"> <path d="m 24,55 h 52 c 0,14 -8,22 -18,24 1,3 4,5 7,6 v 4 H 35 v -4 c 3,-1 6,-3 7,-6 C 32,77 24,69 24,55 Z"/> </g></svg>
 </header>
-<p class="updated">Updated November 21, 2026</p>
+<p class="updated">Updated December 5, 2026</p>
 
 <p>
   Herbalist's Companion is an herb guide and a bench for building herbal
-  formulas, for Android, iPhone, and iPad. The guide holds fifty herbs, each
-  with its traditional uses, energetics, tastes, actions, and cautions. On the
-  bench, herbs are placed in four roles (Lead, Support, Synergizer, and
-  Driver), and the app reads the blend as it grows. This page says how it is built and how shared formulas are kept safe, with engineering notes after the overview.
-</p>
-
-<h2>What it is made of</h2>
-<p>
-  The app is written in React Native, which builds one app that runs natively
-  on both Android and iOS, with Expo, a set of tools for building, signing,
-  and updating React Native apps. Supabase, a hosted service built on the
-  Postgres database, holds the accounts and the saved formulas.
+  formulas, for Android, iPhone, and iPad. Each herb in the guide carries its
+  traditional uses, its warming or cooling and drying or moistening
+  qualities, its tastes, its actions, and its cautions. On the bench, herbs
+  are placed in four roles (Lead, Support, Synergizer, and Driver), and the
+  app reads the blend as it grows: its balance, its taste, the actions it
+  covers, and the cautions its herbs carry. A formula can be saved to an
+  account and shared with other readers, in the app and on a page of its own
+  on the web. The app ships a curated herb catalogue whose reader-facing
+  text is locked and checked.
 </p>
 <p>
-  The herb guide is kept on the phone once it has loaded, so it can be read
-  without a connection. The reading of a formula (its warmth and moisture, its
-  flavor, the actions it covers, and the cautions its herbs carry) is worked
-  out on the phone as each herb goes onto the bench. A formula stays on the
-  phone until it is saved, and saving needs an account. A saved formula can
-  be read or changed only by its own account, unless its maker publishes it. The app contains no advertising, analytics, or crash-reporting SDKs.
+  The newest version in the stores is 1.2.6. Version 1.3.0 is built and has
+  not yet been released.
 </p>
 
-<h2>How sharing is kept safe</h2>
+<h2 id="made-of">What it is made of</h2>
+<p>
+  The app has three parts. The phone app is written in TypeScript with React
+  Native and Expo, which build one app that runs natively on Android and
+  iOS. The server is Supabase, a hosted service built on the Postgres
+  database; it holds accounts, saved and shared formulas, and photos, and
+  runs small server functions and scheduled jobs. The web page of a shared
+  formula is served by a Cloudflare Worker, a small program on Cloudflare's
+  network that answers the formula pages of herbalistscompanion.com.
+</p>
+
+<figure class="fig" id="figure-1">
+<svg viewBox="0 0 400 690" role="img" aria-labelledby="fig1-title">
+  <title id="fig1-title">Figure 1. The outside systems the app, the server, and the website talk to, and what crosses each line</title>
+  <defs>
+    <marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" fill="currentColor" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="b-key" x="10" y="10" width="380" height="48" rx="8"/>
+  <text class="t-name" x="200" y="30" text-anchor="middle">Phone app</text>
+  <text x="200" y="48" text-anchor="middle">Android, iPhone, and iPad</text>
+  <line class="ln" x1="40" y1="58" x2="40" y2="290" marker-end="url(#f1-arrow)"/>
+
+  <rect class="b" x="215" y="76" width="175" height="46" rx="6"/>
+  <text class="t-name" x="302.5" y="95" text-anchor="middle">Google and Apple</text>
+  <text x="302.5" y="113" text-anchor="middle">sign-in</text>
+  <line class="ln" x1="40" y1="99" x2="213" y2="99" marker-start="url(#f1-arrow)" marker-end="url(#f1-arrow)"/>
+  <text x="50" y="92">out: a sign-in request</text>
+  <text x="50" y="116">in: an email address</text>
+
+  <rect class="b" x="215" y="138" width="175" height="46" rx="6"/>
+  <text class="t-name" x="302.5" y="157" text-anchor="middle">Expo update</text>
+  <text x="302.5" y="175" text-anchor="middle">service</text>
+  <line class="ln" x1="40" y1="161" x2="213" y2="161" marker-start="url(#f1-arrow)" marker-end="url(#f1-arrow)"/>
+  <text x="50" y="154">out: a check at launch</text>
+  <text x="50" y="178">in: a signed update</text>
+
+  <rect class="b" x="215" y="200" width="175" height="46" rx="6"/>
+  <text class="t-name" x="302.5" y="219" text-anchor="middle">Google Play and</text>
+  <text x="302.5" y="237" text-anchor="middle">the App Store</text>
+  <line class="ln" x1="40" y1="223" x2="213" y2="223" marker-start="url(#f1-arrow)"/>
+  <text x="50" y="216">in: the app's builds</text>
+
+  <text x="50" y="266">out: requests with the reader's token</text>
+  <text x="50" y="282">in: only rows the policies allow</text>
+
+  <rect class="b-key" x="10" y="292" width="380" height="72" rx="8"/>
+  <text class="t-name" x="200" y="314" text-anchor="middle">Supabase server</text>
+  <text x="200" y="334" text-anchor="middle">Postgres with row-level security, sign-in,</text>
+  <text x="200" y="352" text-anchor="middle">file storage, Edge Functions, scheduled jobs</text>
+  <line class="ln" x1="40" y1="364" x2="40" y2="536" marker-end="url(#f1-arrow)"/>
+
+  <rect class="b" x="215" y="380" width="175" height="46" rx="6"/>
+  <text class="t-name" x="302.5" y="399" text-anchor="middle">Google Cloud</text>
+  <text x="302.5" y="417" text-anchor="middle">Vision</text>
+  <line class="ln" x1="40" y1="403" x2="213" y2="403" marker-start="url(#f1-arrow)" marker-end="url(#f1-arrow)"/>
+  <text x="50" y="396">out: each shared photo</text>
+  <text x="50" y="420">in: pass or refuse</text>
+
+  <rect class="b" x="215" y="442" width="175" height="46" rx="6"/>
+  <text class="t-name" x="302.5" y="461" text-anchor="middle">Resend</text>
+  <text x="302.5" y="479" text-anchor="middle">email sender</text>
+  <line class="ln" x1="40" y1="465" x2="213" y2="465" marker-end="url(#f1-arrow)"/>
+  <text x="50" y="458">out: account emails</text>
+  <text class="t-soft" x="50" y="482">(confirm and reset)</text>
+
+  <text x="50" y="508">Worker reads public page copies</text>
+  <text x="50" y="524">(JSON and photos), never the database</text>
+
+  <rect class="b-key" x="10" y="538" width="380" height="70" rx="8"/>
+  <text class="t-name" x="200" y="560" text-anchor="middle">Cloudflare Worker</text>
+  <text x="200" y="578" text-anchor="middle">herbalistscompanion.com/f/&lt;three words&gt;</text>
+  <text x="200" y="596" text-anchor="middle">count per page, day, and source</text>
+
+  <rect class="b" x="215" y="624" width="175" height="46" rx="6"/>
+  <text class="t-name" x="302.5" y="643" text-anchor="middle">Visitor's</text>
+  <text class="t-name" x="302.5" y="661" text-anchor="middle">browser</text>
+  <path class="ln" d="M40 608 V647 H213" marker-start="url(#f1-arrow)" marker-end="url(#f1-arrow)"/>
+  <text x="50" y="640">out: a page, no cookie</text>
+  <text x="50" y="664">in: a request by address</text>
+</svg>
+<figcaption>Figure 1. What crosses each line, read from the box above it: "out" leaves that box and "in" comes back to it. The app talks to four outside systems. Photos reach Google Cloud Vision only from a server function, account emails leave the sign-in service through Resend, and the web page is drawn from copies in public storage without a database query. No update has been published through the update service yet.</figcaption>
+</figure>
+
+<p>
+  The app talks to four outside systems: the server, Google's and Apple's
+  sign-in, Expo's update service, and the store it was installed from.
+  Everything else is reached by the server or by the website, never by the
+  app. Shared photos go to Google Cloud Vision, a Google service that reads
+  images, from a server function. Confirmation and password reset emails are
+  sent through Resend, an email service.
+</p>
+
+<h2 id="built">How it is built</h2>
+<p>
+  The reading of a formula is computed on the phone, in plain functions with
+  no network, storage, or interface code in them, which also makes them the
+  easiest part of the app to test. The bench answers as each herb lands, with
+  no wait for a server, and a formula in progress is not sent anywhere until
+  it is saved. The herb guide is kept on the phone once it has loaded, so it
+  can be read without a connection, and after that the app fetches only
+  entries that have changed.
+</p>
+<p>
+  Who may read or write what is decided by rules in the database itself, not
+  by the app. Anything can send a request to the server, so a check made
+  only in the app would hold only for the app. Table permissions and
+  row-level security policies make a saved formula readable and writable by
+  its own account and no other, whatever sends the request, and a feature
+  that is switched off is closed in the database, not only hidden in the
+  app. A suite of tests starts a real local copy of the database, signs in as
+  two accounts and as a visitor with none, and tries what each should and
+  should not be able to do.
+</p>
+<p>
+  One database serves every version of the app still installed on a phone,
+  and the two stores do not release on the same day. So a change to the
+  database is made in three steps: the new shape is added beside the old
+  before either store releases, the new behavior is switched on once the new
+  version is in both stores, and the old shape is removed only when no
+  version that reads it is still in use. Versions from 1.2.5 on read a
+  minimum version kept on the server, and a version below it opens on a
+  single screen that asks the reader to update.
+</p>
+
+<h2 id="sharing">How sharing is kept safe</h2>
 <p>
   Nothing is published until its maker taps Publish, and publishing needs an
   account. Before a first share, the app shows the rules for shared formulas
-  and asks for agreement to the <a href="https://jpayne8888.github.io/herbal-companion-legal/terms.html">terms of use</a>. A
-  shared photo is hidden from everyone else until it passes an automatic
-  check, first on the phone and then on the server. A refused photo is not
-  kept. Any signed-in reader can report a formula, and a person reads every
-  report. Any reader can hide a formula or its maker. An account can be
-  deleted from Settings, and everything saved to it goes with it. The
-  <a href="https://jpayne8888.github.io/herbal-companion-legal/privacy.html">privacy policy</a> says in full what is collected and
-  why.
+  and asks for agreement to the <a href="terms.html">terms of use</a>.
+</p>
+<p>
+  A photo on a shared formula is hidden from everyone but its maker until it
+  has passed a check. When a photo is chosen, the phone's own face detection
+  looks for a face without sending the photo anywhere, and a photo the phone
+  cannot check is not added. On the server, the photo goes to Google Cloud
+  Vision, which checks it for explicit content and for a human face. The
+  check does not recognize anyone, and nothing about a face is kept. A pass
+  belongs to the exact file stored, so a photo replaced in place is hidden
+  again until it passes. A photo that fails is taken off the share and its
+  files are deleted.
+</p>
+<p>
+  Any signed-in reader can report a shared formula, and any reader can hide
+  a formula or its maker. A reported formula can be removed and its maker
+  suspended, and every such action is logged.
+</p>
+<p>
+  Once its maker has accepted the current terms, a shared formula also has a
+  page at herbalistscompanion.com/f/ followed by three words. The page shows
+  the formula's name, description, and preparation, its herbs with their
+  roles and parts, its Shared Notes, the maker's username, the photos that
+  passed the check, links to both stores, and a way to report it. It shows
+  nothing else about the maker. It sets no cookie, runs no script, and asks
+  search engines not to index it. The only record of visits is a count per
+  page, day, and source (a printed card, a post, or neither), which holds
+  nothing about the visitor. When a formula is unshared or removed, its page
+  is built to come down within ten minutes. From version 1.3.0, on a phone
+  with the app installed, the same address opens the formula in the app.
 </p>
 
-<h2 class="part">Engineering notes</h2>
-
-<h3>The stack</h3>
-<p>
-  The client is React Native 0.85 and React 19 on Expo SDK 56, in TypeScript
-  with strict checking on. Screens are files under Expo Router. Data from the
-  server is fetched and cached with TanStack Query, and every query key is
-  defined in one module, so a write can find each cached copy it has made
-  stale. State that belongs to the phone (the formula in progress, the theme,
-  the text size) is held in small Zustand stores. The server is Supabase:
-  Postgres with row-level security, sign-in over PKCE, file storage, and
-  server functions written for Deno.
-</p>
-<p>
-  The code is layered so that the part most worth testing is the easiest to
-  test. <code>domain/</code> holds the calculations as pure functions, with no
-  network, no storage, and no React in them. <code>db/</code> holds every
-  query, the cache, and the offline copy. <code>store/</code> holds the
-  phone's own state. Screens and components call into those three.
-</p>
-
-<h3>Specified before it is built</h3>
-<p>
-  The app is built spec first. A piece of work with real size or risk begins
-  as a numbered directory under <code>specs/</code>, and no code is written
-  until the spec says what will be true when the work is done. There are 64
-  so far. One ledger lists each spec's number, its state, and what remains
-  of it.
-</p>
-<dl class="files">
-  <div>
-    <dt>spec.md</dt>
-    <dd>What will be true, as numbered requirements (<code>FR-067-03</code>),
-      with the edge cases and the decisions that belong to the owner. Each
-      decision is recorded with its date once it is made.</dd>
-  </div>
-  <div>
-    <dt>plan.md</dt>
-    <dd>How it will be built: the layers touched, the database changes, and
-      the order in which the parts are released.</dd>
-  </div>
-  <div>
-    <dt>tasks.md</dt>
-    <dd>The work cut into steps, each small enough to finish, check, and
-      commit on its own.</dd>
-  </div>
-</dl>
-<p>
-  Work is sorted by risk, and a small fix takes no spec at all, only a line
-  in the record of what shipped. A spec states its own tier. A full spec
-  carries all three files, and a light one carries the first alone. In
-  both, every requirement has an acceptance entry: a line that says what is
-  done, and what is seen, when the requirement holds.
-</p>
-<p>
-  A check enforces that shape on every new spec, and confirms that each spec
-  has a row in the ledger with a state from a fixed list. The 63 specs
-  written before the check existed are registered with what each one lacks,
-  and that register can only shrink.
-</p>
-<p>
-  A spec is kept true after the work lands. When building shows that a spec
-  was wrong or incomplete, the spec is corrected in the same commit as the
-  code. Every change a reader will receive is entered in the release plan
-  before work on it starts, with the version it ships in.
-</p>
-
-<h3>Standing rules have numbers</h3>
-<p>
-  What stays true across every piece of work is kept apart from the specs,
-  in standing documents for the product, the architecture, and the
-  calculations. Each rule there is a numbered statement.
-  <code>ARC-019</code> says a store build comes from a release branch and
-  never from the main line. <code>ARC-011</code> says the app can write
-  feedback and can never read it back. Code comments and tests cite the
-  number, so the reason behind a line of code can be looked up. When a spec
-  changes something a standing document describes, that document changes in
-  the same commit. Above both sits a constitution of five principles that no
-  spec may contradict.
-</p>
-
-<h3>A rule a script can check is checked by a script</h3>
-<p>
-  A rule that rests on memory gets skipped, so a rule that can be tested is
-  turned into a check. About sixty check scripts stand beside the test
-  suites, and each is narrow. One fails when a code comment names a file or a
-  function that no longer exists. One fails when a script has rewritten a
-  data file in the wrong text encoding. One hashes every piece of text a
-  person has approved for readers and fails when any of it changes without a
-  recorded edit. One searches the standing documents for names that have
-  been retired.
-</p>
-<p>
-  A check that finds old faults on its first run records them in a register
-  that can only shrink. Anything new fails, and an entry that no longer
-  applies is reported so it can be struck. When a fault is closed, the record
-  says where its lesson now lives: a test, a check, a written rule, or
-  nowhere, because it was a one-off.
-</p>
-<p>
-  The type checker runs after every edit to a TypeScript file. The herb data
-  is typed as well, so a malformed entry does not compile. Continuous
-  integration runs a dependency audit, the type checker, the unit and
-  component suites, and the checks on each push to the staging branch.
-</p>
-<p>
-  The main line and the release branches are guarded on the developer's
-  machine. One command reads the list of steps out of the integration
-  workflow file and runs them, 34 steps in about five minutes, and a tracked
-  pre-push hook runs that command and refuses the push if any step fails.
-  There is one list of steps, so the two cannot drift apart.
-</p>
-
-<h3>One database, many builds</h3>
-<p>
-  Every change to the database is a numbered SQL migration, about seventy so
-  far, and an access rule is written in the same file as the table it
-  guards. One production database serves every build still on a phone, so a
-  migration written for the next version must leave the shipped one working.
-  New columns, views, and policies are added freely. A column is dropped, or
-  the shape of a result changed, only when no live build still reads the old
-  one. A feature that needs the server ships switched off behind a flag held
-  on the server, and is switched on once the builds in the field can use
-  it.
-</p>
-
-<h3>The rules live in the database</h3>
-<p>
-  Who may read or write a saved formula is decided by rules in the database
-  itself, not by the app. Anything can send a request to the server, so a check made only in the app would hold only for the app. With the
-  rules in the database, a saved formula is readable and writable by its own
-  account and no other, whatever sends the request. They are tested the way an attacker would meet them: a suite starts a real local copy of the database, signs in as two accounts and as a visitor with none, and tries what each should and should not be able to do.
-</p>
-
-<h3>Shared photos are hidden until they pass</h3>
-<p>
-  A photo on a shared formula is invisible to everyone but its maker until it
-  has passed its check. Showing a photo at once and removing it later would leave a window in which anyone could see it. The check
-  runs in two places. On the phone, the face detection built into the phone's
-  own operating system looks for a face, and the photo is not sent anywhere
-  for that. On the server, the photo goes to Google Cloud Vision, a Google
-  service that reads images, which checks it for explicit content and for a
-  human face. The face check does not recognize anyone, and nothing about a face is kept.
-</p>
-<p>
-  The check fails closed. A photo the phone cannot check is not added, and a
-  photo the server has not passed stays hidden. The server checks every
-  waiting photo on its own, so an app that never asks for a check still
-  cannot make a photo visible.
-</p>
-
-<h3>The phone does the arithmetic</h3>
-<p>
-  The formula reading is computed on the phone, in plain functions with no
-  network in them. The bench answers as each herb lands, with no wait for a
-  server, and a formula in progress is never sent anywhere. The herb guide is
-  stored on the phone after its first load and read from there when there is
-  no connection.
-</p>
-
-<h3>Signed updates</h3>
-<p>
-  The app is built to take small fixes between store releases as updates. Each build
-  carries a certificate and refuses any update its matching private key did
-  not sign, and that key is kept outside the code. An update server that was
-  taken over, or a network that tampered with the download, could not get the app to run code that key did not sign.
-</p>
-
-<h3>No third-party SDKs for ads, analytics, or crashes</h3>
-<p>
-  The app does no analytics or usage tracking. That costs the usual
-  instruments: there is no dashboard of what readers tap and no automatic
-  crash report. Faults are found by tests and by what people send through the feedback form. In return, the privacy policy can
-  name every service the app talks to, and the list is short.
-</p>
-
-<h3>Release discipline</h3>
-<p>
-  Store builds come from a release branch cut from the main line of work, and
-  that branch takes only fixes to what it ships. Before an Android build may
-  be uploaded to the store, a script opens it and checks the file itself rather
-  than the settings that produced it. It confirms that the build runs on real phones and not only the emulator, carries the right version and the release signature, was built from the current code, accepts only signed updates, asks for no hardware it does not need, and finds every database change it expects already on the server.
-</p>
-
-<h3>Tests</h3>
-<p>
-  There are three layers. About 1,600 tests cover the pure logic. About 800 render interface
-  components and check what they draw and do. About 300 more, in twenty
-  suites, run against a live local database and exercise its rules as real
-  signed-in users. A requirement of a finished spec is tied to its test by
-  number. The test names the requirement, so a failure points back to the
-  sentence it enforces, and a check fails when a requirement is named by no
-  test and is not on its register. A new
-  test is expected to fail first: the code it guards is
-  broken on purpose, the test is seen to go red, and the code is put back. A
-  test that passes either way guards nothing.
-</p>
-
-<h3>The interface</h3>
-<p>
-  Every icon in the app, from the tab marks to the traditional symbols, is
-  drawn as vector paths. Symbol characters and emoji render differently from
-  one phone's fonts to the next, and some render as an empty box. The paper
-  the app appears to be printed on is one image laid full screen behind
-  everything, and its texture is held to a share of the contrast between the
-  page and a card, so it never reads as a card. Botanical plates on the herb pages are shown whole, since a crop removes the root and the flowering head a plate is drawn to show. Type follows the
-  reader's chosen size through four steps. No meaning rests on color alone:
-  wherever color says something, a word or a position says it too, so the app
-  reads the same to a color-deficient eye.
-</p>
-
-<h3>What was wrong, and what replaced it</h3>
+<h2 id="leaves">What leaves the phone</h2>
 <ul class="lessons">
-  <li>The paper ground was first a small texture repeated across the screen. In all three versions tried, any mark in the texture became a pattern at a fixed spacing. One image the size of the screen has nothing to repeat.</li>
-  <li>The server checked shared photos only after Publish, so an unsuitable
-    photo sat in the editor looking accepted until the end. The check now
-    runs the moment a photo is chosen, without holding up the screen, and a
-    photo that passes then is not sent to be checked again after upload.</li>
-  <li>An early Android build held native code for the emulator only. It would
-    have installed on no real phone, and every check that day ran on an
-    emulator, where it worked. The release script came from that.</li>
-  <li>Requirements were numbered and tests were written, and nothing joined
-    the two. The first run of the trace check found 31 of 330 finished
-    requirements named by a test. The other 299 went on a register, and a
-    requirement comes off it when a test names it.</li>
+  <li>To the server: the account's email address, saved formulas and herb
+    journal marks, shares with their photos, terms acceptances, reports,
+    hidden makers, and feedback with the app's version, build, and platform.
+    Feedback sent signed out carries no identity.</li>
+  <li>To the server host's logs: the IP address and time of each
+    request.</li>
+  <li>To Google Cloud Vision, from the server: each shared photo and its
+    thumbnail.</li>
+  <li>To Expo, at each launch: the platform, the app version, the IP
+    address, and a random identifier for the installation.</li>
 </ul>
+<p>
+  Location, contacts, and the advertising identifier are not collected. The
+  app contains no advertising, crash-reporting, or third-party analytics
+  SDK, with two qualifications. The RevenueCat billing SDK is compiled in and
+  inert: subscriptions are off, and the production build profile sets no key
+  for it. A first-party event logger exists behind a server flag that the
+  migration creating it set to off. The <a href="privacy.html">privacy
+  policy</a> says in full what is collected and why.
+</p>
+
+<h2 id="checked">How changes are checked</h2>
+<p>
+  Unit tests cover the calculations and the data layer. Component tests
+  render the interface and check what it draws and does. A live suite runs
+  against a real local copy of the database, and the web page's program is
+  tested in the runtime it runs in. A new test is expected to fail first: the
+  code it guards is broken on purpose, the test is seen to go red, and the
+  code is put back.
+</p>
+<p>
+  Before every push to the main line or a release branch, one command runs
+  the same list of checks that continuous integration runs, limited to what
+  the change can affect, and the push is refused if any of them fails.
+  Before a build goes to either store, the version is reviewed area by area
+  against fixed checklists by independent reviewers, and each finding is
+  reproduced by a verifier that did not raise it. A script then opens the
+  built Android file itself and refuses it if it would not run on real
+  phones, carries the wrong signature, or expects a database change the
+  server does not have.
+</p>
+<p>
+  The app is built to take signed updates between store releases and
+  refuses any update not signed with the project's own key. No update has been
+  published yet.
+</p>
 
 <nav class="more" aria-label="More about the app">
 <h2>More</h2>
