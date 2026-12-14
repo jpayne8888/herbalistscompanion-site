@@ -76,7 +76,9 @@ header.bar {
 }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 21px; }
-.brand img { width: 34px; height: 34px; border-radius: 8px; }
+/* The logo stands on the page's own ground, with no tile round it: the
+   drawing has its own dark outline, so it holds on walnut and on paper. */
+.brand img { height: 42px; width: auto; display: block; }
 .bar nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
 .bar nav a { color: var(--ink-soft); text-decoration: none; }
 .bar nav a:hover { color: var(--ink); }
@@ -128,6 +130,7 @@ header.bar {
 /* The close. */
 .close { border-top: 1px solid var(--rule); text-align: center; position: relative; overflow: hidden; }
 .close .wrap { padding-block: 112px 104px; position: relative; }
+.close .device { display: block; height: 132px; width: auto; margin: 0 auto 36px; }
 .close .why { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 38px); line-height: 1.25; max-width: 22em; margin: 0 auto; text-wrap: balance; }
 .close .stores { justify-content: center; margin-top: 40px; }
 .care { color: var(--ink-faint); font-size: 14px; max-width: 38em; margin: 44px auto 0; line-height: 1.6; }
@@ -152,6 +155,8 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 560px) {
   .bar nav a:not(.get) { display: none; }
   .brand span { font-size: 18px; }
+  .brand img { height: 38px; }
+  .close .device { height: 112px; margin-bottom: 30px; }
   .stage { min-height: 460px; }
   .stage .phone.back { display: none; }
   .stage .phone.front { transform: none; }
@@ -174,7 +179,7 @@ footer a:hover { color: var(--gold); }
 <body>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/icon.png" alt=""><span>Herbalist's Companion</span></a>
+    <a class="brand" href="#top"><img src="img/logo.webp" alt="" width="39" height="42"><span>Herbalist's Companion</span></a>
     <nav>
       <a href="https://jpayne8888.github.io/herbal-companion-legal/support.html">Support</a>
       <a href="https://jpayne8888.github.io/herbal-companion-legal/privacy.html">Privacy</a>
@@ -255,6 +260,7 @@ footer a:hover { color: var(--gold); }
 
   <section class="close" id="get">
     <div class="wrap">
+      <img class="device" src="img/logo.webp" alt="" width="122" height="132" loading="lazy">
       <p class="why">We built Herbalist's Companion to bring the plants closer to you, and to bring all of us in closer connection with the natural world.</p>
       <div class="stores">
           <a class="badge" href="https://apps.apple.com/app/id6822974517"><img src="img/badge-appstore.svg" alt="Download on the App Store" width="156" height="52"></a>
